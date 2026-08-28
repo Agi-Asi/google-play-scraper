@@ -55,6 +55,18 @@ describe('Search method', () => {
       .search({ term: 'preregister', num: 10, fullDetail: true })
       .then((apps) => apps.map(assertValidApp))).timeout(5 * 1000);
 
+  // #714: a result whose detail page Google Play does not serve (delisted,
+  // not available in the requested country, ...) used to reject the whole
+  // call, taking every other result of the page down with it.
+  it('should resolve a fullDetail search that includes an app without a detail page', () =>
+    gplay
+      .search({ term: 'instant', num: 15, fullDetail: true })
+      .then((apps) => {
+        assert.isAbove(apps.length, 0);
+        apps.map(assertValidApp);
+      })
+  ).timeout(15 * 1000);
+
   it('should fetch multiple pages of distinct results', () =>
     gplay.search({ term: 'p', num: 55 }).then((apps) => {
       assert.equal(apps.length, 55, 'should return as many apps as requested');
