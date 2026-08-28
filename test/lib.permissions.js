@@ -54,4 +54,12 @@ describe('Permissions method', () => {
       .then((results) => {
         assert.equal(0, results.length);
       }));
+
+  it('should throw an "appId missing" error when the appId is not given', () =>
+    gplay.permissions({}).then(assert.fail)
+      .catch((e) => assert.equal(e.message, 'appId missing')));
+
+  it('should throw an "appId missing" error when no options are given', () =>
+    gplay.permissions().then(assert.fail)
+      .catch((e) => assert.equal(e.message, 'appId missing')));
 });
