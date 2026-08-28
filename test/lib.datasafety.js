@@ -40,6 +40,14 @@ describe('Data Safety method', () => {
         });
       }));
 
+  it('should throw an "appId missing" error when the appId is not given', () =>
+    gplay.datasafety({}).then(assert.fail)
+      .catch((e) => assert.equal(e.message, 'appId missing')));
+
+  it('should throw an "appId missing" error when no options are given', () =>
+    gplay.datasafety().then(assert.fail)
+      .catch((e) => assert.equal(e.message, 'appId missing')));
+
   it('should return empty return for non existing app', () =>
     gplay.datasafety({ appId: 'app.foo.bar' })
       .then((dataSafety) => {

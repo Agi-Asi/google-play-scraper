@@ -15,4 +15,12 @@ describe('Suggest method', () => {
     .then(([resultsEn, resultsFr]) => {
       assert.notSameOrderedMembers(resultsEn, resultsFr, `expected ${resultsEn} and ${resultsFr} not to be the same`);
     }));
+
+  it('should throw a "term missing" error when the term is not given', () =>
+    gplay.suggest({}).then(assert.fail)
+      .catch((e) => assert.equal(e.message, 'term missing')));
+
+  it('should throw a "term missing" error when no options are given', () =>
+    gplay.suggest().then(assert.fail)
+      .catch((e) => assert.equal(e.message, 'term missing')));
 });

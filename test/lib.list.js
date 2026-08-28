@@ -222,4 +222,24 @@ describe('List method', () => {
 
     return Promise.all(categoryIds.map(fetchCategory));
   }).timeout(200 * 1000);
+
+  it('should not need any option to fetch the default collection', () =>
+    gplay.list()
+      .then((apps) => {
+        assert.isArray(apps);
+        assert.isAbove(apps.length, 0, 'the default collection should not be empty');
+        assertValidApp(apps[0]);
+      })
+  ).timeout(timeout);
+
+  it('should not mutate the options object given by the caller', () => {
+    const opts = { collection: 'wrong' };
+
+    return gplay.list(opts)
+      .then(assert.fail)
+      .catch((e) => {
+        assert.equal(e.message, 'Invalid collection wrong');
+        assert.deepEqual(opts, { collection: 'wrong' }, 'the given options object was filled in with defaults');
+      });
+  });
 });
