@@ -458,23 +458,24 @@ Results:
 ```
 
 ### datasafety
-Returns the data safety information of an application. The data safety is categorized into lists of "data shared",
-"data collected" and "security practices". Addtionally, the URL to the privacy policy is returned.
+Returns the data safety information of an application. The result groups the entries under `sharedData`,
+`collectedData` and `securityPractices`. Additionally, the URL to the privacy policy is returned under
+`privacyPolicyUrl`.
 
-* `appId`: the Google Play id of the application to get permissions for.
-* `lang` (optional, defaults to `'en'`): the two letter language code in which to fetch the permissions.
+* `appId`: the Google Play id of the application to get the data safety information for.
+* `lang` (optional, defaults to `'en'`): the two letter language code in which to fetch the data safety information.
 
 Example:
 
 ```javascript
 import gplay from "google-play-scraper";
 
-gplay.datasafety({appId: "com.dxco.pandavszombies"}).then(console.log);
+gplay.datasafety({appId: "com.sgn.pandapop.gp"}).then(console.log);
 ```
 
 Results:
 ```javascript
-{ dataShared: [
+{ sharedData: [
     {
       data: 'User IDs',
       optional: false,
@@ -488,7 +489,7 @@ Results:
       type: 'App info and performance'
     }
   ],
-  dataCollected: [
+  collectedData: [
     {
       data: 'Name',
       optional: true,
