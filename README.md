@@ -297,7 +297,7 @@ You can get all reviews at once, by sending the `num` parameter (i.g. 5000), or 
 
 You`ll have to choose wich method is better for your use case.
 
-By setting `num` + `paginate`, the num parameter will be ignored and you will receive a paginated response instead.
+By setting `num` + `paginate`, `num` caps the amount of reviews returned with the page (and, when it is below 150, the page size requested to Google Play), so the `nextPaginationToken` you receive keeps pointing at the review right after the last returned one.
 
 Options:
 
